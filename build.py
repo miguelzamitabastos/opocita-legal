@@ -137,13 +137,19 @@ def md_a_html(md):
     return '\n'.join(out), titulo
 
 
+VERIFICACION_GOOGLE = 'KqVPZXgNM87OoUimxfWgQ1XaJY5uDyssuaezG40rG8Y'
+
+
 def pagina(cuerpo, titulo, carpeta):
     prof = '' if not carpeta else '../'
     nav = ''.join('<a href="%s">%s</a>' % ((prof + d + '/') if d else (prof or './'), n) for n, d in NAV)
+    # Search Console (Play Console, «Sitio web verificado», 21/12/2026): la raíz debe llevar
+    # esta meta siempre. Si se quita, se cae la verificación del sitio en Play.
+    verif = '' if carpeta else '<meta name="google-site-verification" content="%s">\n' % VERIFICACION_GOOGLE
     return ('<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<main>\n<nav>%s</nav>\n%s\n</main>\n</body>\n</html>\n'
-            % (html.escape(titulo), CSS, nav, cuerpo))
+            '%s<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n<main>\n<nav>%s</nav>\n%s\n</main>\n</body>\n</html>\n'
+            % (verif, html.escape(titulo), CSS, nav, cuerpo))
 
 
 def main():
